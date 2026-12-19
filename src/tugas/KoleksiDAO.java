@@ -6,10 +6,7 @@ import java.util.ArrayList;
 public class KoleksiDAO {
 
     private void pastikanKolomStok() throws SQLException {
-        try (Connection conn = Koneksi.getKoneksi(); Statement st = conn.createStatement()) {
-            st.executeUpdate("ALTER TABLE buku ADD COLUMN IF NOT EXISTS stok INT NOT NULL DEFAULT 1");
-            st.executeUpdate("ALTER TABLE majalah ADD COLUMN IF NOT EXISTS stok INT NOT NULL DEFAULT 1");
-        }
+        DatabaseSetup.initialize();
     }
 
     public ArrayList<Koleksi> ambilSemua() throws SQLException {

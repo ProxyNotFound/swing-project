@@ -1,0 +1,58 @@
+DROP DATABASE IF EXISTS db_perpustakaan;
+CREATE DATABASE db_perpustakaan;
+USE db_perpustakaan;
+
+-- 1. Tabel Buku (Semua status Tersedia & stok penuh)
+CREATE TABLE buku (
+    kode VARCHAR(10) NOT NULL PRIMARY KEY,
+    judul VARCHAR(100) NOT NULL,
+    penulis VARCHAR(50) NOT NULL,
+    tahun INT NOT NULL,
+    stok INT NOT NULL,
+    penerbit VARCHAR(50) NOT NULL DEFAULT 'Informatika UMPKU',
+    halaman INT NOT NULL DEFAULT 0,
+    status VARCHAR(20) NOT NULL DEFAULT 'Tersedia'
+);
+
+INSERT INTO buku (kode, judul, penulis, tahun, stok, penerbit, halaman, status) VALUES
+('B01', 'Arsitektur Perangkat Lunak', 'Daffa', 2026, 12, 'Informatika UMPKU', 320, 'Tersedia'),
+('B02', 'Fondasi Machine Learning', 'Aini', 2026, 10, 'Informatika UMPKU', 280, 'Tersedia'),
+('B03', 'Manajemen Memori & Proses OS', 'Nurul', 2026, 10, 'Informatika UMPKU', 260, 'Tersedia'),
+('B04', 'Protokol TCP/IP & Routing', 'Kirana', 2026, 15, 'Informatika UMPKU', 300, 'Tersedia'),
+('B05', 'Kriptografi & Keamanan Web', 'Manu', 2026, 8, 'Informatika UMPKU', 350, 'Tersedia'),
+('B06', 'Algoritma Pemrograman Modern', 'Arya', 2025, 14, 'Informatika UMPKU', 290, 'Tersedia'),
+('B07', 'Basis Data Terdistribusi', 'Udin', 2026, 9, 'Informatika UMPKU', 310, 'Tersedia'),
+('B08', 'Desain Antarmuka Pengguna', 'Fernandes', 2025, 11, 'Informatika UMPKU', 240, 'Tersedia'),
+('B09', 'Empat Pilar PBO Java', 'Prasetyo', 2026, 16, 'Informatika UMPKU', 310, 'Tersedia');
+
+-- 2. Tabel Majalah (Semua status Tersedia & stok penuh)
+CREATE TABLE majalah (
+    kode VARCHAR(10) NOT NULL PRIMARY KEY,
+    judul VARCHAR(100) NOT NULL,
+    edisi VARCHAR(30) NOT NULL,
+    penulis VARCHAR(50) NOT NULL,
+    tahun INT NOT NULL,
+    stok INT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'Tersedia'
+);
+
+INSERT INTO majalah (kode, judul, edisi, penulis, tahun, stok, status) VALUES
+('M01', 'Majalah ShipIt: Otomatisasi CI/CD', 'Edisi 10 Tahun 2026', 'Daffa', 2026, 10, 'Tersedia'),
+('M02', 'Majalah Neural: Era Generative AI', 'Edisi 9 Tahun 2025', 'Aini', 2026, 9, 'Tersedia'),
+('M03', 'Majalah Root: Bedah Kernel Linux', 'Edisi 8 Tahun 2023', 'Nurul', 2026, 12, 'Tersedia'),
+('M04', 'Majalah Packet: Jaringan 5G & Cloud', 'Edisi 10 Tahun 2023', 'Kirana', 2026, 14, 'Tersedia'),
+('M05', 'Majalah ZeroDay: Penetration Testing', 'Edisi 12 Tahun 2025', 'Manu', 2026, 8, 'Tersedia'),
+('M06', 'Majalah Algo: Graf & Pohon Biner', 'Edisi 7 Tahun 2025', 'Arya', 2026, 11, 'Tersedia'),
+('M07', 'Majalah Query: Optimasi Indexing SQL', 'Edisi 11 Tahun 2026', 'Udin', 2026, 13, 'Tersedia'),
+('M08', 'Majalah Pixel: Design System Modern', 'Edisi 11 Tahun 2024', 'Fernandes', 2026, 9, 'Tersedia'),
+('M09', 'Majalah CoffeeCode: Design Patterns', 'Edisi 9 Tahun 2024', 'Prasetyo', 2024, 15, 'Tersedia');
+
+-- 3. Tabel Peminjaman (Untuk Data Sidebar Kiri Transaksi)
+CREATE TABLE peminjaman (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama_pengunjung VARCHAR(100) NOT NULL,
+    tanggal_pinjam DATE NOT NULL,
+    kode_buku VARCHAR(10) NOT NULL,
+    jumlah INT NOT NULL,
+    FOREIGN KEY (kode_buku) REFERENCES buku(kode) ON DELETE CASCADE
+);

@@ -83,10 +83,13 @@ public abstract class Koleksi {
         if (dipinjam) {
             throw new IllegalStateException("Koleksi sedang dipinjam.");
         }
+        if (stok <= 0) {
+            throw new IllegalStateException("Stok koleksi habis.");
+        }
         dipinjam = true;
         tanggalDipinjam = LocalDate.now();
         tanggalJatuhTempo = tanggalDipinjam.plusDays(7);
-        if (stok > 0) stok--;
+        stok--;
     }
 
     public void kembalikan() {
